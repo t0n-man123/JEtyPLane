@@ -17,13 +17,27 @@ int main() {
 	int rowChoice = 0;
 	char seatChoice = ' ';
 	// code time
-	while (true) {
+	while (!cin.fail()) {
 		displaySeatColumn(seats, ROWS, COLUMNS);
-		break;
+		cout << "Enter a seat or q to quit: ";
+		cin >> rowChoice >> seatChoice;
+		if ((rowChoice >= 14 || seatChoice >= 69) || (rowChoice == 13 && (seatChoice == 'C' || seatChoice == 'D'))) { // covering the error
+			cout << "Sorry, no such seat exists on the CRJ 200" << endl;
+		}
+		else {
+			int row = findRowIndex(rowChoice);
+			int seat = findSeatIndex(seatChoice);
+			if (seats[seat][row] != 'X') {
+				seats[seat][row] = 'X';
+			}
+			else {
+				cout << "Sorry, that seat is already taken" << endl;
+			}
+		}
 	}
 	return 0;
 }
-void displaySeatColumn(char seats[][13], int rows, int columns) {
+void displaySeatColumn(char seats[][13], int rows, int columns) { // wheres the best seat?
 	for (int i = rows - 1; i >= 2; i--) {
 		for (int j = 0; j < columns; j++) {
 			cout << seats[i][j] << " ";
@@ -40,4 +54,31 @@ void displaySeatColumn(char seats[][13], int rows, int columns) {
 		}
 		cout << endl;
 	}
+}
+int findRowIndex(int row) { // what row is it
+	if (row >= 1 && row <= 13) {
+		return row - 1;
+	}
+	else {
+		return 13;
+	}
+}
+int findSeatIndex(char seat) { // WHERES MY SEAT
+	int location = 0;
+	if (seat == 'A') {
+		location = 0;
+	}
+	else if (seat == 'B') {
+		location = 1;
+	} 
+	else if (seat == 'C') {
+		location = 2;
+	} 
+	else if (seat == 'D') {
+		location = 3;
+	}  
+	else {
+		return 4;
+	}
+	return location;
 }
