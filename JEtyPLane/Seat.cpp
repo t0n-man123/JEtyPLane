@@ -4,3 +4,6 @@ using namespace std;
 int findRowIndex(int);
 int findSeatIndex(char);
 void displaySeatColumn(char seats[][ROWS], int columns);
+int main() {
+
+}
